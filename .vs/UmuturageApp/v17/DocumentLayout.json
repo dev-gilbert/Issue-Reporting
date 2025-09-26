@@ -1,0 +1,272 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\gilbert\\UmuturageApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\components\\pages\\issueslist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\components\\pages\\issueslist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\components\\pages\\admindashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\components\\pages\\admindashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\components\\pages\\reportissue.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\components\\pages\\reportissue.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\models\\issue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\models\\issue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\components\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\wwwroot\\js\\download.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\wwwroot\\js\\download.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\umuturageapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\umuturageapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\services\\exportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\services\\exportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|e:\\gilbert\\umuturageapp\\umuturageapp\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BF98EAE-3513-4BF2-98CB-D052736B8C9D}|UmuturageApp\\UmuturageApp.csproj|solutionrelative:umuturageapp\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "download.js",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\wwwroot\\js\\download.js",
+              "RelativeDocumentMoniker": "UmuturageApp\\wwwroot\\js\\download.js",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\wwwroot\\js\\download.js",
+              "RelativeToolTip": "UmuturageApp\\wwwroot\\js\\download.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-26T13:25:19.151Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UmuturageApp",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\UmuturageApp.csproj",
+              "RelativeDocumentMoniker": "UmuturageApp\\UmuturageApp.csproj",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\UmuturageApp.csproj",
+              "RelativeToolTip": "UmuturageApp\\UmuturageApp.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-09-26T13:16:57.03Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AdminDashboard.razor",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\Pages\\AdminDashboard.razor",
+              "RelativeDocumentMoniker": "UmuturageApp\\Components\\Pages\\AdminDashboard.razor",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\Pages\\AdminDashboard.razor",
+              "RelativeToolTip": "UmuturageApp\\Components\\Pages\\AdminDashboard.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T12:19:20.086Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\appsettings.json",
+              "RelativeDocumentMoniker": "UmuturageApp\\appsettings.json",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\appsettings.json",
+              "RelativeToolTip": "UmuturageApp\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-26T12:17:21.582Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "App.razor",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\App.razor",
+              "RelativeDocumentMoniker": "UmuturageApp\\Components\\App.razor",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\App.razor",
+              "RelativeToolTip": "UmuturageApp\\Components\\App.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T12:20:42.174Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ReportIssue.razor",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\Pages\\ReportIssue.razor",
+              "RelativeDocumentMoniker": "UmuturageApp\\Components\\Pages\\ReportIssue.razor",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\Pages\\ReportIssue.razor",
+              "RelativeToolTip": "UmuturageApp\\Components\\Pages\\ReportIssue.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T12:18:18.419Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IssuesList.razor",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\Pages\\IssuesList.razor",
+              "RelativeDocumentMoniker": "UmuturageApp\\Components\\Pages\\IssuesList.razor",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\Pages\\IssuesList.razor",
+              "RelativeToolTip": "UmuturageApp\\Components\\Pages\\IssuesList.razor",
+              "ViewState": "AgIAAF0AAAAAMzMzMzMvwE4AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T12:18:48.92Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Program.cs",
+              "RelativeDocumentMoniker": "UmuturageApp\\Program.cs",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Program.cs",
+              "RelativeToolTip": "UmuturageApp\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-26T12:16:57.162Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ExportService.cs",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Services\\ExportService.cs",
+              "RelativeDocumentMoniker": "UmuturageApp\\Services\\ExportService.cs",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Services\\ExportService.cs",
+              "RelativeToolTip": "UmuturageApp\\Services\\ExportService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-26T13:19:21.178Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Services\\EmailService.cs",
+              "RelativeDocumentMoniker": "UmuturageApp\\Services\\EmailService.cs",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Services\\EmailService.cs",
+              "RelativeToolTip": "UmuturageApp\\Services\\EmailService.cs",
+              "ViewState": "AgIAAEMAAACAzczMzMwQwIQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-26T13:18:53.94Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "UmuturageApp\\Components\\Layout\\NavMenu.razor",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "UmuturageApp\\Components\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T12:20:27.884Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Home.razor",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "UmuturageApp\\Components\\Pages\\Home.razor",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "UmuturageApp\\Components\\Pages\\Home.razor",
+              "ViewState": "AgIAACQAAAAAAAAAAADwv0cAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T12:17:41.025Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Issue.cs",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Models\\Issue.cs",
+              "RelativeDocumentMoniker": "UmuturageApp\\Models\\Issue.cs",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Models\\Issue.cs",
+              "RelativeToolTip": "UmuturageApp\\Models\\Issue.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-26T12:16:06.304Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\_Imports.razor",
+              "RelativeDocumentMoniker": "UmuturageApp\\Components\\_Imports.razor",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Components\\_Imports.razor",
+              "RelativeToolTip": "UmuturageApp\\Components\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T12:32:52.793Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Models\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "UmuturageApp\\Models\\AppDbContext.cs",
+              "ToolTip": "E:\\gilbert\\UmuturageApp\\UmuturageApp\\Models\\AppDbContext.cs",
+              "RelativeToolTip": "UmuturageApp\\Models\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-26T12:16:38.659Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

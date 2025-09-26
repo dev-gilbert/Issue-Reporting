@@ -1,0 +1,276 @@
+﻿@page "/admin"
+@rendermode InteractiveServer
+@inject AppDbContext DbContext
+@inject IServiceProvider ServiceProvider
+@using UmuturageApp.Data
+@using UmuturageApp.Models
+@using Microsoft.EntityFrameworkCore
+
+<PageTitle>Dashboard - Umuyobozi</PageTitle>
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-cog text-warning"></i> Dashboard - Umuyobozi w'Umudugudu</h2>
+        <a href="/" class="btn btn-outline-primary">
+            <i class="fas fa-home"></i> Ahabanza
+        </a>
+    </div>
+
+    @if (issues == null)
+    {
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Birimo gupakurura...</span>
+            </div>
+            <p class="mt-2">Birimo gupakurura ibibazo...</p>
+        </div>
+    }
+    else if (!issues.Any())
+    {
+        <div class="text-center">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>Nta kibazo kitanzwe kugeza ubu.</strong>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-list fa-2x mb-2"></i>
+                        <h4>@issues.Count()</h4>
+                        <p>Ibibazo Byose</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-warning text-dark">
+                    <div class="card-body text-center">
+                        <i class="fas fa-exclamation fa-2x mb-2"></i>
+                        <h4>@issues.Count(i => i.Status == "Gishya")</h4>
+                        <p>Bishya</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-spinner fa-2x mb-2"></i>
+                        <h4>@issues.Count(i => i.Status == "Kirimo gukurikiranwa")</h4>
+                        <p>Bigenda</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-success text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-check fa-2x mb-2"></i>
+                        <h4>@issues.Count(i => i.Status == "Cyakemuwe")</h4>
+                        <p>Byakemuwe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Issues Table -->
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Ibibazo Byose - Gucunga</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Izina</th>
+                                <th>Icyiciro</th>
+                                <th>Ifoto</th>
+                                <th>Igihe</th>
+                                <th>Uko bigenda</th>
+                                <th>Guhindura</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var issue in issues.OrderByDescending(i => i.CreatedAt))
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="badge bg-secondary">#@issue.Id</span>
+                                    </td>
+                                    <td>
+                                        <strong>@issue.Title</strong>
+                                        <br>
+                                        <small class="text-muted">@TruncateText(issue.Description, 50)</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark">
+                                            @GetCategoryIcon(issue.Category) @issue.Category
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(issue.AttachmentUrl))
+                                        {
+                                            <img src="@issue.AttachmentUrl" alt="Ifoto" class="rounded" style="width: 50px; height: 50px; object-fit: cover; cursor: pointer;" @onclick="@(() => ShowImageModal(issue.AttachmentUrl))" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">Nta foto</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <small>@issue.CreatedAt.ToString("dd/MM/yyyy")</small>
+                                        <br>
+                                        <small class="text-muted">@issue.CreatedAt.ToString("HH:mm")</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge @GetStatusBadgeClass(issue.Status)">
+                                            @GetStatusText(issue.Status)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm" value="@issue.Status" @onchange="@(e => UpdateIssueStatus(issue.Id, e.Value?.ToString()))">
+                                            <option value="Gishya">Gishya</option>
+                                            <option value="Kirimo gukurikiranwa">Kirimo gukurikiranwa</option>
+                                            <option value="Cyakemuwe">Cyakemuwe</option>
+                                            <option value="Gifunze">Gifunze</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Image Modal -->
+@if (!string.IsNullOrEmpty(modalImageUrl))
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);" @onclick="CloseImageModal">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ifoto y'ikibazo</h5>
+                    <button type="button" class="btn-close" @onclick="CloseImageModal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="@modalImageUrl" alt="Ifoto y'ikibazo" class="img-fluid" style="max-height: 70vh;" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<Issue>? issues;
+    private string? updateMessage;
+    private string? modalImageUrl;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadIssues();
+    }
+
+    private async Task LoadIssues()
+    {
+        issues = await DbContext.Issues.ToListAsync();
+    }
+
+    private void ShowImageModal(string imageUrl)
+    {
+        modalImageUrl = imageUrl;
+    }
+
+    private void CloseImageModal()
+    {
+        modalImageUrl = null;
+    }
+
+    private async Task UpdateIssueStatus(int issueId, string? newStatus)
+    {
+        if (string.IsNullOrEmpty(newStatus)) return;
+
+        try
+        {
+            var issue = await DbContext.Issues.FindAsync(issueId);
+            if (issue != null)
+            {
+                issue.Status = newStatus;
+                await DbContext.SaveChangesAsync();
+
+                updateMessage = $"Ikibazo #{issueId} cyahinduye uko kigenda: {GetStatusText(newStatus)}";
+
+                // Clear message after 3 seconds
+                _ = Task.Delay(3000).ContinueWith(_ =>
+                {
+                    updateMessage = null;
+                    InvokeAsync(StateHasChanged);
+                });
+
+                await LoadIssues(); // Refresh the list
+            }
+        }
+        catch
+        {
+            updateMessage = "Habaye ikosa. Ongera ugerageze.";
+        }
+    }
+
+    private void ClearMessage()
+    {
+        updateMessage = null;
+    }
+
+    private string GetStatusText(string status)
+    {
+        return status switch
+        {
+            "Gishya" => "Gishya",
+            "Kirimo gukurikiranwa" => "Kirimo gukurikiranwa",
+            "Cyakemuwe" => "Cyakemuwe",
+            "Gifunze" => "Gifunze",
+            _ => status
+        };
+    }
+
+    private string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Gishya" => "bg-warning text-dark",
+            "Kirimo gukurikiranwa" => "bg-info text-white",
+            "Cyakemuwe" => "bg-success text-white",
+            "Gifunze" => "bg-secondary text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+
+    private string GetCategoryIcon(string category)
+    {
+        return category switch
+        {
+            "Umuriro" => "⚡",
+            "Amazi" => "💧",
+            "Imihanda" => "🛣️",
+            "Umutekano" => "🛡️",
+            "Ubworoherane" => "🐄",
+            "Ibindi" => "📝",
+            _ => "❓"
+        };
+    }
+
+    private string TruncateText(string text, int maxLength)
+    {
+        if (string.IsNullOrEmpty(text) || text.Length <= maxLength)
+            return text;
+
+        return text.Substring(0, maxLength) + "...";
+    }
+}

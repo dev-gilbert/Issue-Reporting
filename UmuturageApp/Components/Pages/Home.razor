@@ -1,0 +1,72 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Umuturage - Ibibazo by'Umudugudu</PageTitle>
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 text-primary">🏘️ Umuturage</h1>
+        <p class="lead">Tangaza no kureba ibibazo by'umudugudu</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="row g-4">
+                <!-- Report Issue Card -->
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-primary">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-exclamation-triangle text-primary" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="card-title">Tangaza Ikibazo</h5>
+                            <p class="card-text">Tangaza ikibazo wabonye mu mudugudu</p>
+                            <a href="/report-issue" class="btn btn-primary btn-lg">
+                                <i class="fas fa-plus"></i> Tangaza
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Issues Card -->
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-success">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-list text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="card-title">Reba Ibibazo</h5>
+                            <p class="card-text">Reba ibibazo byose n'uko bigenda</p>
+                            <a href="/issues-list" class="btn btn-success btn-lg">
+                                <i class="fas fa-eye"></i> Reba
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Access -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-warning">
+                <div class="card-body text-center">
+                    <h6 class="card-title">Umuyobozi w'Umudugudu</h6>
+                    <a href="/admin" class="btn btn-warning">
+                        <i class="fas fa-cog"></i> Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+</style>

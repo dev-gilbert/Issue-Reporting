@@ -1,0 +1,315 @@
+﻿@page "/issues-list"
+@rendermode InteractiveServer
+@inject AppDbContext DbContext
+@using UmuturageApp.Data
+@using UmuturageApp.Models
+@using Microsoft.EntityFrameworkCore
+
+<PageTitle>Ibibazo Byose</PageTitle>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-list text-success"></i> Ibibazo Byose</h2>
+        <a href="/" class="btn btn-outline-primary">
+            <i class="fas fa-home"></i> Ahabanza
+        </a>
+    </div>
+
+    <!-- Search and Filter Controls -->
+    <div class="card mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="fas fa-search"></i> Gushakisha n'Gushungura</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="searchTerm" class="form-label">Shakisha:</label>
+                    <input @bind="searchTerm" @bind:event="oninput" class="form-control" placeholder="Shakisha mu zina cyangwa ibisobanuro..." />
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="statusFilter" class="form-label">Uko bigenda:</label>
+                    <select @bind="statusFilter" @bind:event="onchange" class="form-select">
+                        <option value="">Byose</option>
+                        <option value="Gishya">Bishya</option>
+                        <option value="Kirimo gukurikiranwa">Bigenda</option>
+                        <option value="Cyakemuwe">Byakemuwe</option>
+                        <option value="Gifunze">Gifunze</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="categoryFilter" class="form-label">Icyiciro:</label>
+                    <select @bind="categoryFilter" @bind:event="onchange" class="form-select">
+                        <option value="">Byose</option>
+                        <option value="Umuriro">⚡ Umuriro</option>
+                        <option value="Amazi">💧 Amazi</option>
+                        <option value="Imihanda">🛣️ Imihanda</option>
+                        <option value="Umutekano">🛡️ Umutekano</option>
+                        <option value="Ubworoherane">🐄 Ubworoherane</option>
+                        <option value="Ibindi">📝 Ibindi</option>
+                    </select>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <label class="form-label">&nbsp;</label>
+                    <div class="d-grid">
+                        <button @onclick="ClearFilters" class="btn btn-outline-secondary">
+                            <i class="fas fa-eraser"></i> Siba
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            @if (filteredIssues != null)
+            {
+                <div class="mt-2">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle"></i>
+                        Byashinzwe: @filteredIssues.Count() / @allIssues?.Count() ibibazo
+                    </small>
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (allIssues == null)
+    {
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Birimo gupakurura...</span>
+            </div>
+            <p class="mt-2">Birimo gupakurura ibibazo...</p>
+        </div>
+    }
+    else if (!filteredIssues.Any())
+    {
+        <div class="text-center">
+            <div class="card">
+                <div class="card-body">
+                    <i class="fas fa-inbox text-muted" style="font-size: 4rem;"></i>
+                    <h5 class="card-title mt-3">Nta kibazo kitanzwe</h5>
+                    <p class="card-text">Nta kibazo cyatanzwe kugeza ubu. Tangaza ikibazo mbere!</p>
+                    <a href="/report-issue" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Tangaza Ikibazo
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var issue in filteredIssues.OrderByDescending(i => i.CreatedAt))
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm @GetCardBorderClass(issue.Status)">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar"></i>
+                                @issue.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                            </small>
+                            <span class="badge @GetStatusBadgeClass(issue.Status)">
+                                @GetStatusText(issue.Status)
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                @GetCategoryIcon(issue.Category) @issue.Title
+                            </h6>
+                            <p class="card-text">@issue.Description</p>
+
+                            @if (!string.IsNullOrEmpty(issue.AttachmentUrl))
+                            {
+                                <div class="mt-2">
+                                    <img src="@issue.AttachmentUrl" alt="Ifoto y'ikibazo" class="img-thumbnail" style="max-width: 200px; max-height: 150px; cursor: pointer;" @onclick="@(() => ShowImageModal(issue.AttachmentUrl))" />
+                                </div>
+                            }
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-muted">
+                                <strong>Icyiciro:</strong> @issue.Category
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Statistics -->
+        <div class="row mt-5">
+            <div class="col-md-3 mb-3">
+                <div class="card text-center bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">@filteredIssues.Count()</h5>
+                        <p class="card-text">Ibibazo Byose</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">@filteredIssues.Count(i => i.Status == "Gishya")</h5>
+                        <p class="card-text">Bishya</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">@filteredIssues.Count(i => i.Status == "Kirimo gukurikiranwa")</h5>
+                        <p class="card-text">Bigenda</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">@filteredIssues.Count(i => i.Status == "Cyakemuwe")</h5>
+                        <p class="card-text">Byakemuwe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Image Modal -->
+@if (!string.IsNullOrEmpty(modalImageUrl))
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);" @onclick="CloseImageModal">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ifoto y'ikibazo</h5>
+                    <button type="button" class="btn-close" @onclick="CloseImageModal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="@modalImageUrl" alt="Ifoto y'ikibazo" class="img-fluid" style="max-height: 70vh;" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<Issue>? allIssues;
+    private List<Issue>? filteredIssues;
+    private string? modalImageUrl;
+    private string searchTerm = string.Empty;
+    private string statusFilter = string.Empty;
+    private string categoryFilter = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadIssues();
+    }
+
+    private async Task LoadIssues()
+    {
+        allIssues = await DbContext.Issues.ToListAsync();
+        ApplyFilters();
+    }
+
+    private void ApplyFilters()
+    {
+        if (allIssues == null)
+        {
+            filteredIssues = null;
+            return;
+        }
+
+        var query = allIssues.AsQueryable();
+
+        // Apply search filter
+        if (!string.IsNullOrWhiteSpace(searchTerm))
+        {
+            var search = searchTerm.ToLower();
+            query = query.Where(i =>
+                i.Title.ToLower().Contains(search) ||
+                i.Description.ToLower().Contains(search) ||
+                i.ReporterName.ToLower().Contains(search)
+            ).AsQueryable();
+        }
+
+        // Apply status filter
+        if (!string.IsNullOrEmpty(statusFilter))
+        {
+            query = query.Where(i => i.Status == statusFilter);
+        }
+
+        // Apply category filter
+        if (!string.IsNullOrEmpty(categoryFilter))
+        {
+            query = query.Where(i => i.Category == categoryFilter);
+        }
+
+        filteredIssues = query.ToList();
+        StateHasChanged();
+    }
+
+    private void ClearFilters()
+    {
+        searchTerm = string.Empty;
+        statusFilter = string.Empty;
+        categoryFilter = string.Empty;
+        ApplyFilters();
+    }
+
+    private void ShowImageModal(string imageUrl)
+    {
+        modalImageUrl = imageUrl;
+    }
+
+    private void CloseImageModal()
+    {
+        modalImageUrl = null;
+    }
+
+    private string GetStatusText(string status)
+    {
+        return status switch
+        {
+            "Gishya" => "Gishya",
+            "Kirimo gukurikiranwa" => "Bigenda",
+            "Cyakemuwe" => "Byakemuwe",
+            "Gifunze" => "Gifunze",
+            _ => status
+        };
+    }
+
+    private string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Gishya" => "bg-warning text-dark",
+            "Kirimo gukurikiranwa" => "bg-info text-white",
+            "Cyakemuwe" => "bg-success text-white",
+            "Gifunze" => "bg-secondary text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+
+    private string GetCardBorderClass(string status)
+    {
+        return status switch
+        {
+            "Gishya" => "border-warning",
+            "Kirimo gukurikiranwa" => "border-info",
+            "Cyakemuwe" => "border-success",
+            "Gifunze" => "border-secondary",
+            _ => "border-light"
+        };
+    }
+
+    private string GetCategoryIcon(string category)
+    {
+        return category switch
+        {
+            "Umuriro" => "⚡",
+            "Amazi" => "💧",
+            "Imihanda" => "🛣️",
+            "Umutekano" => "🛡️",
+            "Ubworoherane" => "🐄",
+            "Ibindi" => "📝",
+            _ => "❓"
+        };
+    }
+}
